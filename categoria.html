@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+  <title>Categoría | Porno Subtitulado</title>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .header {
+      background: #111;
+      padding: 1.8rem 1rem 1.4rem;
+      text-align: center;
+      border-bottom: 1px solid #222;
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    .header .subtitle {
+      font-size: 0.95rem;
+      color: #b0b0b0;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background: #333;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.3rem;
+      border-radius: 50px;
+      margin-bottom: 0.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 1.5rem 0 1.3rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (min-width: 600px) {
+      .videos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .videos-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .video-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: #e63946;
+    }
+
+    .video-card .thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .video-card .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-card .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(230, 57, 70, 0.95);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .video-card .info {
+      padding: 0.9rem 0.9rem 1.1rem;
+    }
+
+    .video-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      line-height: 1.35;
+      color: #f5f5f5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-ver {
+      display: block;
+      width: 100%;
+      background: #e63946;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #888;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #666;
+      font-size: 0.85rem;
+      border-top: 1px solid #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="btn-back">← Volver al Inicio</a>
+    <h1 id="titulo-categoria">Categoría</h1>
+    <p class="subtitle" id="subtitulo-categoria">Cargando videos...</p>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title" id="contador">Videos</h2>
+    
+    <div class="videos-grid" id="grid-videos">
+      <!-- Aquí se cargan los videos automáticamente -->
+    </div>
+  </main>
+
+  <footer>
+    Porno Subtitulado · Subtítulos profesionales
+  </footer>
+
+  <script>
+    // =====================================================
+    // LISTA DE TODOS LOS VIDEOS (igual que en video.html)
+    // =====================================================
+    const videos = {
+
+  "lo-atropella-y-se-lo-coje": {
+        titulo: "lo atropella y se lo coje",
+        categoria: "maduras",
+        imagen: " https://i.postimg.cc/1X14YHq0/vlcsnap-2026-12-13-17h31m20s385.png "
+      },
+
+
+
+
+
+      "respuesta-incorrecta": {
+        titulo: "Respuesta Incorrecta",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/0jr4BM2j/vlcsnap-2026-12-08-19h07m56s567.png"
+      },
+      "celebrando-navidad": {
+        titulo: "Celebrando Navidad",
+        categoria: "interracial",
+        imagen: "https://i.postimg.cc/8zMRR86K/vlcsnap-2026-12-07-17h36m09s345.png"
+      },
+      "poniendo-a-prueba-al-nvio-de-mi-hija": {
+        titulo: "poniendo a prueba al novio de mi hija",
+        categoria: "interracial",
+        imagen: "https://i.postimg.cc/TPH4B74b/vlcsnap-2026-12-03-08h07m26s838.png"
+      },
+      "joven-tonto-2": {
+        titulo: "preguntale a tu mama",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/mr65KX5F/vlcsnap-2026-12-03-08h01m21s974.png"
+      },
+      "joven-tonto-3": {
+        titulo: "pidiendo permiso para la pijamada",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/L83RNqff/vlcsnap-2026-11-29-16h45m37s148.png"
+      },
+      "pijamada": {
+        titulo: "practicando para el trabajo",
+        categoria: "maduras",
+        imagen: "https://i.postimg.cc/13TNgWsS/vlcsnap-2026-11-27-19h21m09s761.png"
+      },
+      "salon-castigo": {
+        titulo: "Salón de castigo",
+        categoria: "interracial",
+        imagen: "https://i.postimg.cc/vZBLJGRk/vlcsnap-2026-11-26-15h53m58s780.png"
+      },
+      "usame-fiel": {
+        titulo: "Usame para que seas fiel",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/7Z6MFqvW/vlcsnap-2026-11-26-15h53m37s724.png"
+      },
+      "la-maestra": {
+        titulo: "La maestra AJ",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/dtPF62m4/vlcsnap-2026-11-25-19h35m12s124.png"
+      },
+      "te-gusta-lo-que-ves": {
+        titulo: "Te gusta lo que ves",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/ydL2hBd0/vlcsnap-2026-11-25-17h30m09s084.png"
+      },
+      "dijo-seria-ultima-vez": {
+        titulo: "Dijo sería la última vez",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/K8DG3b0b/vlcsnap-2026-11-24-19h02m36s498.png"
+      },
+      "los-vecinos-malos": {
+        titulo: "Los vecinos malos",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/D0Dfn8Jv/vlcsnap-2026-11-24-14h13m18s236.png"
+      },
+      "me-sorprende": {
+        titulo: "Me sorprende jalandome la verga",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/0ydH66Z1/vlcsnap-2026-11-23-19h26m16s371.png"
+      },
+      "paso-a-paso": {
+        titulo: "Paso a paso",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/QCjKqrCZ/vlcsnap-2026-11-21-17h59m53s231.png"
+      },
+      "hermanastros": {
+        titulo: "Hermanastros",
+        categoria: "Teens",
+        imagen: "https://i.postimg.cc/RFZP0Wzz/vlcsnap-2026-11-19-20h51m30s612.png"
+      },
+      "practicas-perversas": {
+        titulo: "Prácticas perversas",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/L8qT5Mf8/vlcsnap-2026-11-19-18h03m05s230.png"
+      },
+      "madura-de-mis-suenos": {
+        titulo: "La madura de mis sueños",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/XJCKT3bf/vlcsnap-2026-11-19-06h27m22s664.png"
+      },
+      "vecina-afuera": {
+        titulo: "La vecina se queda afuera",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/MpFXXHgf/vlcsnap-2026-11-18-17h20m27s084.png"
+      },
+      "pequena-negra": {
+        titulo: "Pequeña se come una negra",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/mkkzns5D/vlcsnap-2026-11-17-19h36m10s111.png"
+      },
+      "mama-ensena": {
+        titulo: "Mamá me enseña a jalarmela",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/g2dLMzkp/vlcsnap-2026-11-16-18h04m39s031.png"
+      },
+      "conociendo-abuela": {
+        titulo: "Conociendo a la abuela",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/bvXZCGnN/vlcsnap-2026-11-14-18h38m17s878.png"
+      },
+      "madrastra-culo": {
+        titulo: "Mi madrastra me come el culo",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/NGVKFmrX/vlcsnap-2026-11-13-18h19m25s606.png"
+      },
+      "ella-me-seduce": {
+        titulo: "Ella me seduce",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/QxhvbKLG/vlcsnap-2026-11-12-11h16m59s162.png"
+      },
+      "madrastra-comerle": {
+        titulo: "Mi madrastra me hace comerle el culo",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/TYQrh4c9/vlcsnap-2026-11-11-17h43m41s664.png"
+      },
+      "alura-vergudos": {
+        titulo: "Alura le gustan vergudos",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/VLzk76WF/vlcsnap-2026-11-10-21h09m35s332.png"
+      },
+      "quitando-novio": {
+        titulo: "Quitando el novio a la hija",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/jSPhrkbR/vlcsnap-2026-11-10-19h15m19s761.png"
+      },
+      "proteina-mama": {
+        titulo: "La proteína de mamá",
+        categoria: "Maduras",
+        imagen: "https://i.postimg.cc/2S37fPKs/vlcsnap-2026-11-04-18h23m17s415.png"
+      },
+      "5-minutos": {
+        titulo: "5 minutos",
+        categoria: "maduras",
+        imagen: "https://i.postimg.cc/9MGNnqXS/vlcsnap-2026-11-01-16h07m10s531.png"
+      },
+      "navidad": {
+        titulo: "Navidad",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/VLmHjMjW/vlcsnap-2026-09-30-17h41m54s698.png"
+      },
+      "salvando-alma": {
+        titulo: "Salvando el alma por el culo",
+        categoria: "teens",
+        imagen: "https://i.postimg.cc/V6qzpmSh/vlcsnap-2026-09-30-13h22m26s328.png"
+      }
+    };
+
+    // =====================================================
+    // LÓGICA DE LA PÁGINA
+    // =====================================================
+    function getParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    const cat = getParam("cat");
+
+    const nombres = {
+      maduras: "Maduras",
+      teens: "Teens",
+      interracial: "Interracial",
+      exclusivos: "Exclusivos"
+    };
+
+    const descripciones = {
+      maduras: "Cachondas y experimentadas",
+      teens: "Jóvenes y traviesas",
+      interracial: "BBC e intenso",
+      exclusivos: "Videos nuevos y premium"
+    };
+
+    if (!cat || !nombres[cat]) {
+      document.getElementById("titulo-categoria").textContent = "Categoría no encontrada";
+      document.getElementById("subtitulo-categoria").textContent = "";
+      document.getElementById("grid-videos").innerHTML = `<div class="empty">Esta categoría no existe.<br><br><a href="index.html" style="color:#e63946">Volver al inicio</a></div>`;
+    } else {
+      document.title = nombres[cat] + " | Porno Subtitulado";
+      document.getElementById("titulo-categoria").textContent = nombres[cat];
+      document.getElementById("subtitulo-categoria").textContent = descripciones[cat];
+
+      // Filtrar videos de esta categoría
+      let html = "";
+      let cantidad = 0;
+
+      for (let id in videos) {
+        if (videos[id].categoria.toLowerCase() === nombres[cat].toLowerCase()) {
+          cantidad++;
+          html += `
+            <div class="video-card">
+              <a href="video.html?id=${id}">
+                <div class="thumb">
+                  <img src="${videos[id].imagen}" alt="${videos[id].titulo}" loading="lazy">
+                  <span class="badge">${videos[id].categoria}</span>
+                </div>
+              </a>
+              <div class="info">
+                <h3>${videos[id].titulo}</h3>
+                <a href="video.html?id=${id}" class="btn-ver">Ver completo</a>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById("contador").textContent = cantidad + " videos en " + nombres[cat];
+      
+      if (cantidad === 0) {
+        document.getElementById("grid-videos").innerHTML = `<div class="empty">Todavía no hay videos en esta categoría.</div>`;
+      } else {
+        document.getElementById("grid-videos").innerHTML = html;
+      }
+    }
+  </script>
+
+</body>
+</html>
