@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cargando video...</title>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem;
+    }
+
+    .video-header { margin-bottom: 1.2rem; }
+
+    .video-header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      color: #aaa;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta strong { color: #e63946; }
+
+    .badge-sub {
+      display: inline-block;
+      background: #e63946;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .player-box {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      margin-bottom: 1.2rem;
+    }
+
+    .player-box iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      display: block;
+    }
+
+    .description {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.4rem;
+      border: 1px solid #2a2a2a;
+      font-size: 0.95rem;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .btn-completo {
+      display: block;
+      width: 100%;
+      background: #e63946;
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-completo:hover { background: #c1121f; }
+
+    .related-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #fff;
+      text-align: center;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 600px) {
+      .related-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .related-card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+    }
+
+    .related-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    .related-card .info { padding: 0.7rem; }
+
+    .related-card h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #eee;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .no-ads {
+      background: linear-gradient(135deg, #1a0a0a, #2a0f0f);
+      border: 1px solid #4a1a1a;
+      border-radius: 14px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+    }
+
+    .no-ads h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ff4d5a;
+      margin-bottom: 0.5rem;
+    }
+
+    .no-ads p {
+      color: #ccc;
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn-no-ads {
+      display: inline-block;
+      background: #e63946;
+      color: #fff;
+      font-weight: 700;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #555;
+      font-size: 0.85rem;
+      border-top: 1px solid #1a1a1a;
+      margin-top: 2rem;
+    }
+
+    .error {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="contenido">
+
+    <div class="video-header">
+      <h1 id="titulo">Cargando...</h1>
+      <div class="meta">Actriz: <strong id="actriz">-</strong></div>
+      <div class="meta">Categoría: <span id="categoria">-</span></div>
+      <span class="badge-sub">Subtitulado al Español</span>
+    </div>
+
+    <div class="player-box">
+      <iframe id="player" src="" allowfullscreen allow="autoplay; fullscreen"></iframe>
+    </div>
+
+    <div class="description" id="descripcion">
+      Cargando descripción...
+    </div>
+
+    <a href="#" id="btnCompleto" class="btn-completo" target="_blank" rel="noopener">
+      ▶ Ver Completo
+    </a>
+
+    <h2 class="related-title">Más videos</h2>
+    <div class="related-grid" id="relacionados">
+      <!-- Se llena automáticamente -->
+    </div>
+
+    <div class="no-ads">
+      <h3>¿Quieres verlo sin anuncios?</h3>
+      <p>Accede a la versión completa y limpia pagando solo una vez.</p>
+      <a href="pagoporver.html" class="btn-no-ads">Comprar película</a>
+    </div>
+
+  </div>
+
+  <footer>
+    Porno Subtitulado · Subtítulos profesionales
+  </footer>
+
+  <script>
+    // =====================================================
+    // LISTA COMPLETA DE VIDEOS
+    // =====================================================
+    const videos = {
+
+
+      "lo-atropella-y-se-lo-coje": {
+        titulo: "lo atropella y se lo coje",
+        actriz: "alexis fawks",
+        categoria: "maduras ",
+        embed: "https://playmogo.com/e/tko4ey23gut7 ",
+        completo: " https://playmogo.com/e/tko4ey23gut7  ",
+        descripcion: "por ir mirando el celular cuando conduce, no mira el camino, y termina atropellando a juan el loco,para no entrar en problemas lo lleva asu casa y....mejor miralo.",
+        imagen: "https://i.postimg.cc/1X14YHq0/vlcsnap-2026-12-13-17h31m20s385.png   "
+      },
+
+
+
+
+
+      "respuesta-incorrecta": {
+        titulo: "Respuesta Incorrecta",
+        actriz: "Por definir",
+        categoria: "teen ",
+        embed: "https://playmogo.com/d/kwu8cxypl2av  ",
+        completo: "https://playmogo.com/d/kwu8cxypl2av",
+        descripcion: "Una madura se encuentra en una situación muy comprometedora. El joven no sabe cómo reaccionar cuando ella le da una respuesta totalmente inesperada.",
+        imagen: "https://i.postimg.cc/0jr4BM2j/vlcsnap-2026-12-08-19h07m56s567.png"
+      },
+
+      "celebrando-navidad": {
+        titulo: "Celebrando Navidad",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/d/9rda6rqh1y6x    ",
+        completo: "https://playmogo.com/d/9rda6rqh1y6x",
+        descripcion: "Una celebración navideña que termina de la forma más caliente posible. Subtítulos claros en español.",
+        imagen: "https://i.postimg.cc/8zMRR86K/vlcsnap-2026-12-07-17h36m09s345.png"
+      },
+
+      "poniendo a prueba al novio de mi hija": {
+        titulo: "poniendo a prueba al novio de su hija",
+        actriz: "Por definir",
+        categoria: "interracial",
+        embed: "https://playmogo.com/e/hc518kbfazcz  ",
+        completo:  "https://playmogo.com/e/hc518kbfazcz ",
+        descripcion: "Un joven inocente se mete en un lío del que no podrá salir fácil.",
+        imagen: "https://i.postimg.cc/TPH4B74b/vlcsnap-2026-12-03-08h07m26s838.png"
+      },
+
+      "preguntale atu mama": {
+        titulo: "preguntale a tu mama",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/e/iskbbbdo9497  ",
+        completo: "https://playmogo.com/e/iskbbbdo9497 ",
+        descripcion: "Segunda versión de esta intensa escena con una madura muy exigente.",
+        imagen: "https://i.postimg.cc/mr65KX5F/vlcsnap-2026-12-03-08h01m21s974.png"
+      },
+
+      "joven-tonto-3": {
+        titulo: "pidiendo permiso para la pijamada",
+        actriz: "Por definir",
+        categoria: "teens",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://playmogo.com/d/dvjiu8k5tis0",
+        descripcion: "Otra toma de esta escena donde el joven termina completamente dominado.",
+        imagen: "https://i.postimg.cc/L83RNqff/vlcsnap-2026-11-29-16h45m37s148.png"
+      },
+
+      "pijamada": {
+        titulo: "Pidiendo permiso para la pijamada",
+        actriz: "Por definir",
+        categoria: "Teens",
+        embed: " https://playmogo.com/d/ck1jw3ai6and   ",
+        completo: "https://playmogo.com/d/ck1jw3ai6and",
+        descripcion: "Ella solo quería permiso para la pijamada... pero terminó pidiendo mucho más.",
+        imagen: "https://i.postimg.cc/13TNgWsS/vlcsnap-2026-11-27-19h21m09s761.png"
+      },
+
+      "salon-castigo": {
+        titulo: "Salón de castigo",
+        actriz: "Por definir",
+        categoria: "interracial ",
+        embed: " https://playmogo.com/d/z5kh83ep3x4k ",
+        completo: "https://playmogo.com/d/y6umcuxsm12b",
+        descripcion: "El salón de castigo nunca fue tan excitante.",
+        imagen: "https://i.postimg.cc/vZBLJGRk/vlcsnap-2026-11-26-15h53m58s780.png"
+      },
+
+      "usame-fiel": {
+        titulo: "Usame para que seas fiel",
+        actriz: "Por definir",
+        categoria: " teens",
+        embed: "https://playmogo.com/d/y6umcuxsm12b  ",
+        completo: "https://playmogo.com/d/y6umcuxsm12b",
+        descripcion: "Ella le ofrece una solución muy particular para que él no le sea infiel.",
+        imagen: "https://i.postimg.cc/7Z6MFqvW/vlcsnap-2026-11-26-15h53m37s724.png"
+      },
+
+      "la-maestra": {
+        titulo: "La maestra AJ",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/d/7ou4wfas2mb6  ",
+        completo: "https://marcoteran75.github.io/tegustaloqueves/",
+        descripcion: "La maestra tiene una forma muy especial de enseñar.",
+        imagen: "https://i.postimg.cc/dtPF62m4/vlcsnap-2026-11-25-19h35m12s124.png"
+      },
+
+      "te-gusta-lo-que-ves": {
+        titulo: "Te gusta lo que ves",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/d/4ly1xyjvfl7b  ",
+        completo: "https://marcoteran75.github.io/tegustaloqueves/",
+        descripcion: "Ella sabe exactamente lo que está haciendo y le gusta provocarlo.",
+        imagen: "https://i.postimg.cc/ydL2hBd0/vlcsnap-2026-11-25-17h30m09s084.png"
+      },
+
+      "dijo-seria-ultima-vez": {
+        titulo: "Dijo sería la última vez",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/d/enlsevn1totm  ",
+        completo: "https://marcoteran75.github.io/dijoserialaultimavez/",
+        descripcion: "Prometió que sería la última vez... pero ninguno de los dos pudo cumplir.",
+        imagen: "https://i.postimg.cc/K8DG3b0b/vlcsnap-2026-11-24-19h02m36s498.png"
+      },
+
+      "los-vecinos-malos": {
+        titulo: "Los vecinos malos",
+        actriz: "Por definir",
+        categoria: "teen ",
+        embed: "https://playmogo.com/d/lyo5cavl42m1  ",
+        completo: "https://marcoteran75.github.io/losvecinosmalos/",
+        descripcion: "Los vecinos de al lado no son precisamente los más discretos.",
+        imagen: "https://i.postimg.cc/D0Dfn8Jv/vlcsnap-2026-11-24-14h13m18s236.png"
+      },
+
+      "me-sorprende": {
+        titulo: "Me sorprende jalandome la verga",
+        actriz: "lauren phillips",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/d/dllloeu3md4w ",
+        completo: "https://marcoteran75.github.io/mesorprendejalandome/",
+        descripcion: "Una sorpresa inesperada que termina de la mejor manera.",
+        imagen: "https://i.postimg.cc/0ydH66Z1/vlcsnap-2026-11-23-19h26m16s371.png"
+      },
+
+      "paso-a-paso": {
+        titulo: "Paso a paso",
+        actriz: "Por definir",
+        categoria: "teens ",
+        embed: "https://my3cloud.com/d/63e6n5sx6l7b  ",
+        completo: "https://marcoteran75.github.io/pasoapaso/",
+        descripcion: "sorprende a su hijastra chupando un consolador,la reprende y ella le dice que no sabe nada dels exo,el se presa para enseñarle",
+        imagen: "https://i.postimg.cc/QCjKqrCZ/vlcsnap-2026-11-21-17h59m53s231.png"
+      },
+
+      "hermanastros": {
+        titulo: "Hermanastros",
+        actriz: "Por definir",
+        categoria: "Teens",
+        embed: "https://marcoteran75.github.io/hermanastros/  ",
+        completo: "https://marcoteran75.github.io/hermanastros/",
+        descripcion: "La relación entre hermanastros se complica de la forma más excitante.",
+        imagen: "https://i.postimg.cc/RFZP0Wzz/vlcsnap-2026-11-19-20h51m30s612.png"
+      },
+
+      "practicas-perversas": {
+        titulo: "Prácticas perversas",
+        actriz: "Por definir",
+        categoria: "teens",
+        embed: "https://playmogo.com/e/qj00wsnvzq8m  ",
+        completo: "https://marcoteran75.github.io/practicasperversas/",
+        descripcion: "Prácticas que van mucho más allá de lo normal.",
+        imagen: "https://i.postimg.cc/L8qT5Mf8/vlcsnap-2026-11-19-18h03m05s230.png"
+      },
+
+      "madura-de-mis-suenos": {
+        titulo: "La madura de mis sueños",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/lamadurademissue-os/",
+        descripcion: "La madura perfecta que todos desearían tener.",
+        imagen: "https://i.postimg.cc/XJCKT3bf/vlcsnap-2026-11-19-06h27m22s664.png"
+      },
+
+      "vecina-afuera": {
+        titulo: "La vecina se queda afuera",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/lavecinasequedaafuera/",
+        descripcion: "La vecina se queda esperando... o no.",
+        imagen: "https://i.postimg.cc/MpFXXHgf/vlcsnap-2026-11-18-17h20m27s084.png"
+      },
+
+      "pequena-negra": {
+        titulo: "Pequeña se come una negra",
+        actriz: "Por definir",
+        categoria: "teens",
+        embed: "https://playmogo.com/e/g0y4pl46zf02  ",
+        completo: "https://marcoteran75.github.io/peque-asecomeunanegra/",
+        descripcion: "Una escena interracial intensa y sin límites.",
+        imagen: "https://i.postimg.cc/mkkzns5D/vlcsnap-2026-11-17-19h36m10s111.png"
+      },
+
+      "mama-ensena": {
+        titulo: "Mamá me enseña a jalarmela",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/mamimeense-aajalarmela/",
+        descripcion: "Una lección muy particular de parte de mamá.",
+        imagen: "https://i.postimg.cc/g2dLMzkp/vlcsnap-2026-11-16-18h04m39s031.png"
+      },
+
+      "conociendo-abuela": {
+        titulo: "Conociendo a la abuela",
+        actriz: "melany melons",
+        categoria: "Maduras",
+        embed: "https://playmogo.com/e/73fl03umstvo    ,
+        completo: "https://marcoteran75.github.io/conociendolaabuela/",
+        descripcion: "el nieot postizo se queda en casa d ela abuela, al llegar lanoche la abuela no puede entar a sus paginas pornos  preferidas, y decide ver porno con le nieto postizo",
+        imagen: "https://i.postimg.cc/bvXZCGnN/vlcsnap-2026-11-14-18h38m17s878.png"
+      },
+
+      "madrastra-culo": {
+        titulo: "Mi madrastra me come el culo",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/mimadrastramecomeelculo/",
+        descripcion: "La madrastra no tiene ningún límite.",
+        imagen: "https://i.postimg.cc/NGVKFmrX/vlcsnap-2026-11-13-18h19m25s606.png"
+      },
+
+      "ella-me-seduce": {
+        titulo: "Ella me seduce",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/ellameseduce/",
+        descripcion: "Ella sabe exactamente cómo seducirlo.",
+        imagen: "https://i.postimg.cc/QxhvbKLG/vlcsnap-2026-11-12-11h16m59s162.png"
+      },
+
+      "madrastra-comerle": {
+        titulo: "Mi madrastra me hace comerle el culo",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/brasile-o/",
+        descripcion: "La madrastra le ordena exactamente lo que quiere.",
+        imagen: "https://i.postimg.cc/TYQrh4c9/vlcsnap-2026-11-11-17h43m41s664.png"
+      },
+
+      "alura-vergudos": {
+        titulo: "Alura le gustan vergudos",
+        actriz: "Alura Jenson",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/aluralegustanjovenes/",
+        descripcion: "A Alura le gustan grandes y ella no lo esconde.",
+        imagen: "https://i.postimg.cc/VLzk76WF/vlcsnap-2026-11-10-21h09m35s332.png"
+      },
+
+      "quitando-novio": {
+        titulo: "Quitando el novio a la hija",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://marcoteran75.github.io/reproductor/",
+        descripcion: "La madre decide quedarse con el novio de su propia hija.",
+        imagen: "https://i.postimg.cc/jSPhrkbR/vlcsnap-2026-11-10-19h15m19s761.png"
+      },
+
+      "proteina-mama": {
+        titulo: "La proteína de mamá",
+        actriz: "Por definir",
+        categoria: "Maduras",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "https://t.me/+7Ck-x-p-7I9kYzcx",
+        descripcion: "Mamá tiene una forma muy especial de darle su proteína.",
+        imagen: "https://i.postimg.cc/2S37fPKs/vlcsnap-2026-11-04-18h23m17s415.png"
+      },
+
+      "5-minutos": {
+        titulo: "5 minutos",
+        actriz: "Por definir",
+        categoria: "Exclusivo",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "pagoporver.html",
+        descripcion: "Solo necesitaba 5 minutos... y los aprovechó al máximo.",
+        imagen: "https://i.postimg.cc/9MGNnqXS/vlcsnap-2026-11-01-16h07m10s531.png"
+      },
+
+      "navidad": {
+        titulo: "Navidad",
+        actriz: "Por definir",
+        categoria: "Exclusivo",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "pagoporver.html?v=03v0qx4vbx1nw9",
+        descripcion: "Una Navidad muy diferente y mucho más caliente.",
+        imagen: "https://i.postimg.cc/VLmHjMjW/vlcsnap-2026-09-30-17h41m54s698.png"
+      },
+
+      "salvando-alma": {
+        titulo: "Salvando el alma por el culo",
+        actriz: "gia",
+        categoria: "teen ",
+        embed: "https://dood.ws/e/TU_CODIGO_AQUI",
+        completo: "pagoporver.html",
+        descripcion: "Una forma muy particular de salvar el alma.",
+        imagen: "https://i.postimg.cc/V6qzpmSh/vlcsnap-2026-09-30-13h22m26s328.png"
+      }
+
+    };
+
+    // =====================================================
+    // NO TOQUES NADA DE AQUÍ PARA ABAJO
+    // =====================================================
+    function getParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    const id = getParam("id");
+
+    if (!id || !videos[id]) {
+      document.getElementById("contenido").innerHTML = `
+        <div class="error">
+          <h2>Video no encontrado</h2>
+          <p>El video que buscas no existe o el enlace está mal.</p>
+          <br>
+          <a href="index.html" style="color:#e63946; font-weight:bold;">← Volver al inicio</a>
+        </div>
+      `;
+    } else {
+      const v = videos[id];
+
+      document.title = v.titulo + " | Subtitulado al Español";
+      document.getElementById("titulo").textContent = v.titulo;
+      document.getElementById("actriz").textContent = v.actriz;
+      document.getElementById("categoria").textContent = v.categoria;
+      document.getElementById("descripcion").textContent = v.descripcion;
+      document.getElementById("player").src = v.embed;
+      document.getElementById("btnCompleto").href = v.completo;
+
+      // Videos relacionados
+      const relacionadosDiv = document.getElementById("relacionados");
+      let html = "";
+      let contador = 0;
+
+      for (let key in videos) {
+        if (key !== id && contador < 6) {
+          const rel = videos[key];
+          html += `
+            <a href="video.html?id=${key}" class="related-card">
+              <img src="${rel.imagen}" alt="${rel.titulo}" loading="lazy">
+              <div class="info">
+                <h3>${rel.titulo}</h3>
+              </div>
+            </a>
+          `;
+          contador++;
+        }
+      }
+      relacionadosDiv.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>
