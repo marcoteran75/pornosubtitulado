@@ -8,6 +8,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
   <title>Porno Subtitulado al Español | Videos Completos con Temática</title>
   <meta name="description" content="Videos porno subtitulados al español gratis. Maduras, teens, interracial y más. Subtítulos profesionales.">
+
+<!-- Contador de visitas -->
+<div style="text-align: center; margin: 25px 0; font-size: 18px;">
+  Visitas: <span id="visitas">...</span>
+</div>
+
+<script>
+  fetch('https://api.countapi.xyz/hit/pornosubtitulado.com/visitas')
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById('visitas').innerText = data.value.toLocaleString();
+    });
+</script>
+
+
+  
   
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
