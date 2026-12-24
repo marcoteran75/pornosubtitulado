@@ -1,68 +1,309 @@
 <!DOCTYPE html>
 <html lang="es">
-
-
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compra tu Película | Porno Subtitulado</title>
   
- 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #059;
-    
-    
-   
-     
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-   
-   
+
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: #aaa;
+      font-size: 1.05rem;
+    }
+
+    .price-box {
+      background: linear-gradient(135deg, #e63946, #b71c1c);
+      color: white;
+      text-align: center;
+      padding: 1.4rem;
+      border-radius: 14px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 25px rgba(230, 57, 70, 0.3);
+    }
+
+    .price-box .amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-box .note {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* ========== GRID DE EXCLUSIVOS ========== */
+    .exclusivos-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .exclusivos-section h2 {
+      text-align: center;
+      font-size: 1.4rem;
+      color: #e63946;
+      margin-bottom: 1.3rem;
+      font-weight: 700;
+    }
+
+    .exclusivos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .exclusivos-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .exclusivo-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .exclusivo-card:hover {
+      transform: translateY(-4px);
+      border-color: #e63946;
+    }
+
+    .exclusivo-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .exclusivo-card .info {
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .exclusivo-card h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #eee;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .badge-pago {
+      display: inline-block;
+      background: #e63946;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ========== RESTO ========== */
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: #e63946;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .steps {
+      padding-left: 1.3rem;
+    }
+
+    .steps li {
+      margin-bottom: 0.9rem;
+      color: #ddd;
+    }
+
+    .steps strong {
+      color: #fff;
+    }
+
+    .payment-methods ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .payment-methods li {
+      background: #222;
+      margin-bottom: 0.7rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border-left: 4px solid #e63946;
+    }
+
+    .contact-box {
+      text-align: center;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-box a {
+      color: #00ccff;
+      font-weight: 600;
+    }
+
+    .warning {
+      background: #2a1a00;
+      border: 1px solid #5c3b00;
+      color: #ffcc80;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      background: #333;
+      color: #fff;
+      padding: 0.9rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: #444;
+    }
+
+    .highlight {
+      color: #e63946;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
 
-    <!-- AVISO PARA BAJAR -->
-    <div class="scroll-aviso">
-      ↓ Desplázate hacia abajo para ver las instrucciones de pago ↓
+  <div class="container">
+
+    <div class="header">
+      <h1>Compra tu Película</h1>
+      <p>Accede a películas completas subtituladas en español</p>
     </div>
 
-    <p style="text-align: center; font-size: 1.3rem; margin-bottom: 2rem;">
-      Accede a películas completas subtituladas en español.
-    </p>
+    <!-- PRECIO -->
+    <div class="price-box">
+      <div class="amount">$3 USD</div>
+      <div class="note">o 50 pesos mexicanos · Pago único</div>
+    </div>
+
+    <!-- ========== PELÍCULAS EXCLUSIVAS ========== -->
+    <div class="exclusivos-section">
+      <h2>Películas Exclusivas Disponibles</h2>
+      
+      <div class="exclusivos-grid">
+
+        <!-- ===== TARJETA 1 ===== -->
+        <div class="exclusivo-card">
+          <img src="https://i.postimg.cc/y8yLxsjZ/vlcsnap-2026-12-23-20h10m27s122.png" alt="examen final">
+          <div class="info">
+            <h3>examen final</h3>
+            <span class="badge-pago">Pago por ver</span>
+          </div>
+        </div>
+
+       
     
-    <div class="price">$2 USD o 40 pesos mexicanos</div>
-    
-    <h2>Instrucciones para desbloquear la película que deseas</h2>
-    <ol class="steps">
-      <li><strong>Debes tener Telegram instalado o un email</strong> en tu celular o computadora (es obligatorio para recibir el link privado).</li>
-      <li>Elige la película que quieres ver y realiza el pago único de <strong>2 dólares o 40 pesos mexicanos</strong>.</li>
-      <li>Envía al siguiente usuario en Telegram: <strong>Mark Teran</strong> tu comprobante de pago, o por correo a <strong>ortaglz@hotmail.com</strong>, o por DM en Twitter.</li>
-      <li>Una vez confirmado el pago, envíanos tu usuario de Telegram (ej: @tuusuario), email o nombre en Twitter junto con el nombre de la película deseada.</li>
-      <li>Te enviaremos <strong>el link directo al canal privado de Telegram o el enlace de descarga</strong> donde está la película.</li>
-    </ol>
-    
-    <div class="payment-methods">
+
+      </div>
+    </div>
+
+    <!-- INSTRUCCIONES -->
+    <div class="card">
+      <h2>Cómo desbloquear tu película</h2>
+      <ol class="steps">
+        <li>Debes tener <strong>Telegram</strong> instalado </li>
+        <li>Elige la película que quieres ver y realiza el pago de <span class="highlight">$3 USD o 50 MXN</span>.</li>
+        <li>Envía tu <strong>comprobante de pago</strong> a:
+          <br>• Telegram: <strong>Mark Teran</strong>
+          <br>• Email: <strong>linterna7575@gmail.com</strong>
+          <br>• X (Twitter): <strong>@subtitulando75</strong>
+        </li>
+        <li>Indica el <strong>nombre de la película</strong> que deseas y tu usuario de Telegram </li>
+        <li>Una vez confirmado el pago, te enviaremos el <strong>link privado</strong> al canal</li>
+      </ol>
+    </div>
+
+    <!-- MÉTODOS DE PAGO -->
+    <div class="card payment-methods">
       <h2>Formas de pago aceptadas</h2>
       <ul>
-        <li>✅ Depósito a Tarjeta (pedir por mensaje)</li>
-        <li>✅ Cuenta DolarApp (usuario: $marcoorta)</li>
-        <li>✅ Criptomonedas (USDC: 0x6539667b7B8BBc9c6947c158060c2f974e29Fd34)</li>
+        <li>Depósito a tarjeta (pedir datos por mensaje)spei  0028 1370 1764 3133 23</li>
+        <li>DolarApp → Usuario: <strong>$marcoorta</strong></li>
+        <li>Criptomonedas (USDC)<br>
+          <small style="word-break: break-all; color: #aaa;">0x6539667b7B8BBc9c6947c158060c2f974e29Fd34</small>
+        </li>
       </ul>
     </div>
-    
-    <h2>¿Cómo pagar y contactarnos?</h2>
-    <p>Envía un mensaje directo a:</p>
-    <p style="font-size: 1.4rem; text-align: center; margin: 1.5rem 0;">
-      <strong>Email:</strong> ortaglz@hotmail.com<br>
-      o contáctanos por X: <a href="https://x.com/subtitulando75" style="color: #00ccff;">@subtitulando75</a>
-    </p>
-    <p>Indica la película que quieres y el método de pago que usarás. ¡Te respondemos rápido!</p>
-    
+
+    <!-- CONTACTO -->
+    <div class="contact-box">
+      <h2 style="color:#e63946; margin-bottom: 1rem;">Contacto</h2>
+      <p>
+        <strong>Email:</strong> .<br>
+        <strong>X / Twitter:</strong> <a href="https://x.com/subtitulando75" target="_blank">@subtitulando75</a>
+      </p>
+      <p style="margin-top: 1rem; color: #aaa; font-size: 0.95rem;">
+        Indica la película que quieres y el método de pago. Te respondemos rápido.
+      </p>
+    </div>
+
+    <!-- AVISO -->
     <div class="warning">
       Solo mayores de 18 años. Contenido privado y de uso personal. No compartas el link.
     </div>
-    
-    <a href="index.html" class="back-btn">← Volver a las categorías</a>
+
+    <a href="index.html" class="back-btn">← Volver al inicio</a>
+
   </div>
+
 </body>
 </html>
